@@ -1,0 +1,37 @@
+import os
+
+filename = input("Enter the name of the file to process: ")
+
+
+file_content = None 
+
+
+try:
+    with open(filename, "r") as f:
+        file_content = f.read()
+    print(f"\nFile content read successfully from '{filename}':")
+    print(file_content)
+except FileNotFoundError:
+    print(f"\nError: {filename} not found during reading.")
+    
+except IOError as e:
+    print(f"\nError reading {filename}: {e}")
+    
+    
+if file_content is not None:
+    word_to_find = input("Enter the word to find: ")
+    word_to_replace = input("Enter the word to replace with: ")
+
+    modified_content = file_content.replace(word_to_find, word_to_replace)
+    print(f"\nContent after replacing '{word_to_find}' with '{word_to_replace}':")
+    print(modified_content)
+
+  
+    try:
+        with open(filename, "w") as f:
+            f.write(modified_content)
+        print(f"\nModified content successfully written back to {filename}.")
+    except IOError as e:
+        print(f"\nError writing to {filename}: {e}")
+else:
+    print("\nSkipping find/replace and writing as file content was not read due to previous error.")
